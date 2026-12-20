@@ -18,3 +18,7 @@ The three tree textures are transparent WebP renders made from the glTF models i
 ## Main menu
 
 The main menu features original AI-generated cover artwork. The title uses [Anton](https://github.com/googlefonts/AntonFont), copyright 2020 The Anton Project Authors, under the [SIL Open Font License 1.1](public/assets/anton-license.txt).
+
+## Original audio
+
+Afterglow (public/assets/afterglow.mp3) is an original synthesized instrumental loop. Web Audio generates engine, road and handbrake sounds at runtime.

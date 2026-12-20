@@ -71,7 +71,7 @@ export class Controller {
       v.setWheelSideFrictionStiffness(i, c.lateral);
     });
   }
-  step({ drive, hand, steer }: ReturnType<typeof input>) {
+  step({ drive, hand, steer }: ReturnType<typeof input>, sensitivity = 1) {
     const dt = this.world.timestep,
       v = this.vehicle;
     const velocity = new Vector3().copy(this.body.linvel());
@@ -94,9 +94,16 @@ export class Controller {
     // Reduce steering lock with speed to bound lateral acceleration.
     this.steer = MathUtils.damp(
       this.steer,
-      (-steer * c.steering) / (1 + c.speedSensitivity * speed ** 2),
+      MathUtils.clamp(
+        (-steer * c.steering * sensitivity) /
+          (1 + c.speedSensitivity * speed ** 2),
+        -c.steering,
+        c.steering,
+      ),
       // Release and countersteer promptly without snapping the wheels straight.
-      steer === 0 || steer * this.steer > 0 ? c.returnRate : c.steeringRate,
+      steer === 0 || steer * this.steer > 0
+        ? c.returnRate
+        : c.steeringRate * sensitivity,
       dt,
     );
     for (let i = 0; i < 4; i++) {

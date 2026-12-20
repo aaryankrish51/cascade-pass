@@ -10,7 +10,17 @@ const server = await createServer({
 const { Controller } = await server.ssrLoadModule("/src/vehicle/controller.ts");
 const { loop, drivingRate } = await server.ssrLoadModule("/src/core/loop.ts");
 const { Speedometer } = await server.ssrLoadModule("/src/ui/speed.ts");
+const { restore, defaults } = await server.ssrLoadModule(
+  "/src/core/preferences.ts",
+);
 await server.close();
+assert.deepEqual(restore("invalid"), defaults);
+assert.deepEqual(restore('{"mouse":999,"master":-1,"musicOn":false}'), {
+  ...defaults,
+  mouse: 250,
+  master: 0,
+  musicOn: false,
+});
 // Simulate slow visible frames without needing a GPU.
 let frame,
   ticks = 0;
@@ -36,6 +46,16 @@ function flat() {
     rotation: new Quaternion(),
   });
 }
+function steeringResponse(sensitivity) {
+  const test = flat();
+  test.step({ drive: 0, steer: 1, hand: false }, sensitivity);
+  const angle = Math.abs(test.steer);
+  test.world.free();
+  return angle;
+}
+const normal = steeringResponse(1);
+assert(steeringResponse(0.5) < normal && normal < steeringResponse(1.5));
+
 // Balance drag with throttle to hold 90 km/h on a level straight.
 const cruise = flat();
 const target = 90 / 3.6;

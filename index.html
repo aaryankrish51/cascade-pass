@@ -79,6 +79,21 @@
               <path d="M8 15h10" />
             </svg>
           </button>
+          <button id="settings">
+            Settings
+            <svg
+              width="26"
+              height="22"
+              viewBox="0 0 26 22"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+            >
+              <path d="M1 5h4m6 0h14M1 17h14m6 0h4" />
+              <circle cx="8" cy="5" r="3" />
+              <circle cx="18" cy="17" r="3" />
+            </svg>
+          </button>
         </div>
       </div>
       <footer>
@@ -120,6 +135,20 @@
           <dd>Enter / Start</dd>
         </dl>
         <form method="dialog"><button>Back</button></form>
+      </dialog>
+      <dialog id="options" aria-labelledby="settings-title">
+        <h2 id="settings-title">Settings</h2>
+        <fieldset id="handling"><legend>Controls</legend></fieldset>
+        <fieldset id="audio"><legend>Audio</legend></fieldset>
+        <label class="switch"
+          >Play music<input id="musicOn" type="checkbox"
+        /></label>
+        <div class="tools">
+          <button id="preview" aria-pressed="false">Preview sound</button>
+          <button id="defaults">Reset defaults</button>
+        </div>
+        <p hidden id="storage-note">Changes apply for this session only.</p>
+        <form method="dialog"><button>Done</button></form>
       </dialog>
     </main>
     <button id="pause" hidden aria-label="Pause game" title="Pause (Esc)">

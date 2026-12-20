@@ -1,7 +1,11 @@
 import { ground } from "../world/land";
 import * as T from "three";
 
-export function chase(camera: T.PerspectiveCamera, canvas: HTMLCanvasElement) {
+export function chase(
+  camera: T.PerspectiveCamera,
+  canvas: HTMLCanvasElement,
+  settings: { mouse: number },
+) {
   const back = new T.Vector3(0, 0, 1),
     dir = new T.Vector3(),
     target = new T.Vector3();
@@ -40,7 +44,9 @@ export function chase(camera: T.PerspectiveCamera, canvas: HTMLCanvasElement) {
   });
   function look(dx: number, dy: number) {
     if (!dx && !dy) return;
-    const sensitivity = Math.PI / Math.max(250, canvas.clientHeight * 0.8);
+    const sensitivity =
+      ((settings.mouse / 100) * Math.PI) /
+      Math.max(250, canvas.clientHeight * 0.8);
     yaw = (yaw - dx * sensitivity) % (2 * Math.PI);
     tilt = clamp(tilt + dy * sensitivity, -0.27, 1.15);
     orbit = true;

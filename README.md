@@ -11,6 +11,8 @@ Open the local URL Vite prints. Run `npm run build` to check types and build for
 
 Click **Start Drive**, press Enter or use the gamepad Start button. Press Esc to pause and release the mouse. Click Resume Drive or press Enter to continue. The gamepad Start button toggles pause. The pause menu also includes a controls guide.
 
+Open **Settings** from the start or pause menu to adjust mouse and steering sensitivity, master volume, car volume and music. Use **Preview Sound** to check the mix. Changes save in this browser when local storage is available. If gamepad startup leaves audio silent, click the game window or press a key to enable browser audio.
+
 Move the mouse horizontally to orbit 360° or vertically to adjust elevation. No button needs to be held. Scroll to zoom. If your browser blocks mouse capture or you started with a controller, click the game canvas to request capture again. Without capture, rotation stops at the window edge. Touchscreens retain drag controls. Your selected view follows the car until you double-click the game canvas, press C or reset the car.
 
 | Action | Keyboard | Standard gamepad |

@@ -1,3 +1,6 @@
+import { loadPreferences } from "./core/preferences";
+import { sound } from "./audio/sound";
+import { settingsPanel } from "./ui/settings";
 import { config as landscape } from "./world/config";
 import { menu } from "./ui/menu";
 import { Speedometer } from "./ui/speed";
@@ -20,8 +23,13 @@ async function start() {
   const park = mountain(view, world);
   const model = carModel();
   scene.add(model.root);
-  const follow = chase(camera, view.canvas);
-  const playing = menu(view.canvas, follow.cancelDrag);
+  const settings = loadPreferences();
+  const audio = sound(settings);
+  settingsPanel(settings, audio);
+  const follow = chase(camera, view.canvas, settings);
+  const playing = menu(view.canvas, follow.cancelDrag, audio.play);
+  let load = 0,
+    hand = false;
   let meter = new Speedometer();
   let car = new Controller(world, park.spawnPose),
     snap = true;
@@ -44,12 +52,15 @@ async function start() {
         snap = true;
       }
       const before = car.body.translation();
-      car.step(controls);
+      car.step(controls, settings.steering / 100);
+      hand = controls.hand;
+      load = hand || car.vehicle.wheelBrake(0) ? 0 : Math.abs(controls.drive);
       const after = car.body.translation();
       meter.advance(before.x, before.z, after.x, after.z);
       model.capture(car);
     },
     (alpha, dt) => {
+      audio.update(car.speed, load, hand);
       model.draw(alpha);
       park.update(dt, model.root.position);
       follow.update(model.root, car.speed * drivingRate, dt, snap);

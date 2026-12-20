@@ -1,11 +1,16 @@
 import { clearInput } from "../core/input";
 
-export function menu(canvas: HTMLCanvasElement, cancelDrag: () => void) {
+export function menu(
+  canvas: HTMLCanvasElement,
+  cancelDrag: () => void,
+  onPlay: (active: boolean) => void,
+) {
   const overlay = document.querySelector<HTMLElement>("#menu")!;
   const play = document.querySelector<HTMLButtonElement>("#play")!;
   const label = play.querySelector("span")!;
   const guide = document.querySelector<HTMLButtonElement>("#guide")!;
   const help = document.querySelector("dialog")!;
+  const modal = () => document.querySelector<HTMLDialogElement>("dialog[open]");
   const pause = document.querySelector<HTMLButtonElement>("#pause")!;
   const hud = document.querySelector("aside")!;
   const status = document.querySelector<HTMLElement>("#status")!;
@@ -34,10 +39,11 @@ export function menu(canvas: HTMLCanvasElement, cancelDrag: () => void) {
   });
 
   function toggle() {
-    if (help.open) return;
+    if (modal()) return;
     clearInput();
     cancelDrag();
     running = !running;
+    onPlay(running);
 
     overlay.hidden = running;
     hud.hidden = !running;
@@ -58,10 +64,12 @@ export function menu(canvas: HTMLCanvasElement, cancelDrag: () => void) {
   play.onclick = pause.onclick = toggle;
   guide.onclick = () => help.showModal();
   window.addEventListener("keydown", (e) => {
-    if (help.open || e.repeat) return;
+    if (modal() || e.repeat) return;
     if (
       (e.code === "Escape" && running) ||
-      (e.code === "Enter" && !running && document.activeElement !== guide)
+      (e.code === "Enter" &&
+        !running &&
+        !(document.activeElement instanceof HTMLButtonElement))
     ) {
       e.preventDefault();
       toggle();
@@ -73,7 +81,7 @@ export function menu(canvas: HTMLCanvasElement, cancelDrag: () => void) {
       .find((p) => p?.mapping === "standard");
     const pressed = !!pad?.buttons[9]?.pressed;
     if (pressed && !held && document.hasFocus()) {
-      if (help.open) help.close();
+      if (modal()) modal()?.close();
       else toggle();
     }
     held = pressed;
