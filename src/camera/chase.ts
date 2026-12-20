@@ -26,20 +26,35 @@ export function chase(camera: T.PerspectiveCamera, canvas: HTMLCanvasElement) {
     orbit = false;
   }
   canvas.addEventListener("pointerdown", (e) => {
-    if (pointer !== null || !e.isPrimary || e.button !== 0) return;
+    if (
+      e.pointerType === "mouse" ||
+      pointer !== null ||
+      !e.isPrimary ||
+      e.button !== 0
+    )
+      return;
     pointer = e.pointerId;
     canvas.setPointerCapture(pointer);
     x = e.clientX;
     y = e.clientY;
   });
+  function look(dx: number, dy: number) {
+    if (!dx && !dy) return;
+    const sensitivity = Math.PI / Math.max(250, canvas.clientHeight * 0.8);
+    yaw = (yaw - dx * sensitivity) % (2 * Math.PI);
+    tilt = clamp(tilt + dy * sensitivity, -0.27, 1.15);
+    orbit = true;
+  }
+  // Relative deltas keep rotating even when the cursor would reach a screen edge.
+  canvas.addEventListener("mousemove", (e) => {
+    if (pointer !== null) return;
+    look(e.movementX, e.movementY);
+  });
   canvas.addEventListener("pointermove", (e) => {
     if (e.pointerId !== pointer) return;
-    const sensitivity = Math.PI / Math.max(250, canvas.clientHeight * 0.8);
-    yaw -= (e.clientX - x) * sensitivity;
-    tilt = clamp(tilt + (e.clientY - y) * sensitivity, -0.27, 1.15);
+    look(e.clientX - x, e.clientY - y);
     x = e.clientX;
     y = e.clientY;
-    orbit = true;
   });
   for (const name of [
     "pointerup",

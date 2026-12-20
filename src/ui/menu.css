@@ -11,11 +11,9 @@
 }
 canvas {
   touch-action: none;
-  cursor: grab;
+  cursor: none;
 }
-canvas:active {
-  cursor: grabbing;
-}
+
 aside {
   pointer-events: none;
 }

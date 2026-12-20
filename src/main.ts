@@ -20,7 +20,7 @@ async function start() {
   const model = carModel();
   scene.add(model.root);
   const follow = chase(camera, view.canvas);
-  const playing = menu(follow.cancelDrag);
+  const playing = menu(view.canvas, follow.cancelDrag);
   let meter = new Speedometer();
   let car = new Controller(world, park.spawnPose),
     snap = true;
