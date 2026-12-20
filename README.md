@@ -52,3 +52,9 @@ Edit `config` in `src/vehicle/controller.ts` and change one value at a time.
 - Increase `stiffness` for less sag. Increase `compression` to resist bumps and `rebound` to settle oscillation. Rest length and travel are in meters.
 - `engine` is force in newtons per driven wheel. All four wheels drive. Force tapers to zero at `maxSpeed` in m/s. Drag lowers actual top speed.
 - Brake settings are impulse limits per wheel per physics tick. Steering lock is in radians. Higher `speedSensitivity` reduces lock at speed. Raise `steeringRate` for quicker turn-in and `returnRate` for quicker release and countersteering.
+
+## Solstice GT
+
+The original exterior model is built in Three.js from curved body panels, clearcoat paint, dark glass and separate wheel assemblies. The game animates the suspension, steering, wheel rotation and brake lights using Rapier. The original chassis collider and handling settings are retained.
+
+Open [the static model](models/Solstice-GT.glb) in Blender or a glTF viewer. The model uses metres and faces negative Z in glTF. Use an HDR environment to see reflections. Run `npm run export-car -- models/Solstice-GT.glb` to regenerate it after changing the procedural geometry.
