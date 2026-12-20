@@ -11,15 +11,16 @@ export const config = {
   rebound: 5,
   grip: 2,
   lateral: 1,
-  engine: 2050,
+  engine: 2850,
   brake: 55,
   handbrake: 120,
-  reverseFactor: 0.48,
-  maxSpeed: 45,
+  reverseFactor: 0.345,
+  maxSpeed: 58,
   reverseSpeed: 10,
-  steering: 0.53,
-  steeringRate: 7,
-  speedSensitivity: 0.017,
+  steering: 0.61,
+  steeringRate: 10,
+  returnRate: 14,
+  speedSensitivity: 0.0115,
   drag: 0.035,
   angularDamping: 0.65,
 };
@@ -74,7 +75,7 @@ export class Controller {
     const dt = this.world.timestep,
       v = this.vehicle;
     const velocity = new Vector3().copy(this.body.linvel());
-    this.speed = velocity.length();
+    const speed = Math.hypot(velocity.x, velocity.z);
     const forward = velocity.dot(
       new Vector3(0, 0, -1).applyQuaternion(
         new Quaternion().copy(this.body.rotation()),
@@ -93,8 +94,9 @@ export class Controller {
     // Reduce steering lock with speed to bound lateral acceleration.
     this.steer = MathUtils.damp(
       this.steer,
-      (-steer * c.steering) / (1 + c.speedSensitivity * this.speed ** 2),
-      c.steeringRate,
+      (-steer * c.steering) / (1 + c.speedSensitivity * speed ** 2),
+      // Release and countersteer promptly without snapping the wheels straight.
+      steer === 0 || steer * this.steer > 0 ? c.returnRate : c.steeringRate,
       dt,
     );
     for (let i = 0; i < 4; i++) {
@@ -107,5 +109,8 @@ export class Controller {
     }
     v.updateVehicle(dt);
     this.world.step();
+    // Report ground speed after integration, excluding vertical suspension motion.
+    const { x, z } = this.body.linvel();
+    this.speed = Math.hypot(x, z);
   }
 }

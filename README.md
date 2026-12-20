@@ -32,7 +32,7 @@ Edit `src/world/config.ts` and reload the browser.
 - Change `trees` for the number of planting attempts, `seed` for their layout, and `treeDistance` and `detailDistance` for visibility in meters. The renderer reduces resolution and foliage range after sustained low frame rates. The 45 FPS threshold is a target.
 - The weather cycles through sun, cloud, rain and fog. Each phase lasts 180–300 seconds including a 30-second transition. For quick inspection use 12 for both weather limits and 4 for the transition. Keep the transition shorter than the minimum duration. Wet asphalt uses HDR reflections and has unchanged grip.
 - The route uses closed spline control points in meters. Keep bridge approaches aligned with the river near x = 0 and z = ±300. Waterfalls are upstream of those crossings. Changes to road width, elevation, river profile or control points require retesting clearance.
-- Run `npm test` for a headless Rapier lap with automatic steering at about 40 km/h. It checks route completion, lateral error and loss of all wheel contact. It does not benchmark rendering.
+- Run `npm test` for timing, acceleration and cornering checks followed by a headless Rapier lap with automatic steering at about 40 km/h. It checks route completion, lateral error and loss of all wheel contact. It does not benchmark rendering.
 
 All game assets load locally. See [asset credits](CREDITS.md).
 
@@ -43,4 +43,4 @@ Edit `config` in `src/vehicle/controller.ts` and change one value at a time.
 - Increase `grip` to raise the tire friction limit. Lower `lateral` for a looser response to sideways motion.
 - Increase `stiffness` for less sag. Increase `compression` to resist bumps and `rebound` to settle oscillation. Rest length and travel are in meters.
 - `engine` is force in newtons per driven wheel. All four wheels drive. Force tapers to zero at `maxSpeed` in m/s. Drag lowers actual top speed.
-- Brake settings are impulse limits per wheel per physics tick. Steering lock is in radians. Higher `speedSensitivity` reduces lock at speed.
+- Brake settings are impulse limits per wheel per physics tick. Steering lock is in radians. Higher `speedSensitivity` reduces lock at speed. Raise `steeringRate` for quicker turn-in and `returnRate` for quicker release and countersteering.
