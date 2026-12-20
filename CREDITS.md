@@ -13,3 +13,7 @@ These local assets come from [Poly Haven](https://polyhaven.com/license) under [
 | [Tree Small 02](https://polyhaven.com/a/tree_small_02) | Rico Cilliers | Broadleaf canopy and bushes |
 
 The three tree textures are transparent WebP renders made from the glTF models in Blender. Code generates the remaining geometry and effects, including wildlife, grass, clouds, water, and signs. The npm dependencies retain their respective licenses.
+
+## Main menu
+
+The main menu features original AI-generated cover artwork. The title uses [Anton](https://github.com/googlefonts/AntonFont), copyright 2020 The Anton Project Authors, under the [SIL Open Font License 1.1](public/assets/anton-license.txt).

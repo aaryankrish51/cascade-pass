@@ -4,6 +4,7 @@ export const drivingRate = 2;
 export function loop(
   tick: () => void,
   draw: (alpha: number, dt: number) => void,
+  active: () => boolean = () => true,
 ) {
   let last = performance.now(),
     remaining = 0;
@@ -12,7 +13,8 @@ export function loop(
     remaining = 0;
   });
   function frame(now: number) {
-    if (document.hidden) {
+    if (document.hidden || !active()) {
+      last = now;
       requestAnimationFrame(frame);
       return;
     }

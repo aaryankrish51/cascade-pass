@@ -1,3 +1,4 @@
+import { menu } from "./ui/menu";
 import { Speedometer } from "./ui/speed";
 import R from "@dimforge/rapier3d-compat";
 import { graphics } from "./core/renderer";
@@ -18,7 +19,8 @@ async function start() {
   const park = mountain(view, world);
   const model = carModel();
   scene.add(model.root);
-  const follow = chase(camera);
+  const follow = chase(camera, view.canvas);
+  const playing = menu(follow.cancelDrag);
   let meter = new Speedometer();
   let car = new Controller(world, park.spawnPose),
     snap = true;
@@ -44,11 +46,12 @@ async function start() {
     (alpha, dt) => {
       model.draw(alpha);
       park.update(dt, model.root.position);
-      follow(model.root, car.speed * drivingRate, dt, snap);
+      follow.update(model.root, car.speed * drivingRate, dt, snap);
       snap = false;
       hud(meter.sample(alpha, dt * drivingRate), dt);
       render(model.root.position);
     },
+    playing,
   );
 }
 start();

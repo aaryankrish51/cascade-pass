@@ -9,6 +9,10 @@ npm run dev
 
 Open the local URL Vite prints. Run `npm run build` to check types and build for production.
 
+Click **Start Drive**, press Enter or use the gamepad Start button. Pause or resume with Esc or Start. The pause menu also includes a controls guide.
+
+Drag the mouse horizontally to orbit 360° or vertically to adjust elevation. Scroll to zoom. Your selected view follows the car until you double-click the game canvas, press C or reset the car.
+
 | Action | Keyboard | Standard gamepad |
 | --- | --- | --- |
 | Accelerate | W / ↑ | RT |

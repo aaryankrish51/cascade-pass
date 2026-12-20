@@ -33,6 +33,7 @@ export function graphics() {
   window.addEventListener("resize", resize);
   resize();
   return {
+    canvas: renderer.domElement,
     scene,
     sun,
     ambient,

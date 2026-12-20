@@ -1,7 +1,12 @@
 const keys = new Set<string>();
 let reset = false,
   held = false;
+export function clearInput() {
+  keys.clear();
+  reset = false;
+}
 window.addEventListener("keydown", (e) => {
+  if (!document.querySelector<HTMLElement>("#menu")?.hidden) return;
   if (e.code.startsWith("Arrow") || e.code === "Space") e.preventDefault();
   keys.add(e.code);
   if (e.code === "KeyR" && !e.repeat) reset = true;
