@@ -1,5 +1,8 @@
 export const config = {
   seed: 713,
+  worldRadius: 2500,
+  driveRadius: 1000,
+  viewDistance: 1400,
   roadWidth: 11,
   roadSamples: 1536,
   // x, altitude, z. The straight sections at z = ±300 span the gorge.
@@ -37,7 +40,7 @@ export const config = {
   drop: 30,
   riverWidth: 24,
   trees: 22500,
-  treeDistance: 360,
+  treeDistance: 490,
   detailDistance: 105,
   weatherMin: 180,
   weatherMax: 300,

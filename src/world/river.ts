@@ -27,7 +27,7 @@ export function river(root: T.Group) {
   const v: number[] = [],
     uv: number[] = [],
     idx: number[] = [];
-  for (let z = -800; z < 800; z += 2) {
+  for (let z = -c.worldRadius; z < c.worldRadius; z += 2) {
     const k = v.length / 3;
     for (const dz of [0, 2])
       for (const s of [-1, 1]) {

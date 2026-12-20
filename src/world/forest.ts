@@ -40,6 +40,25 @@ export function forest(root: T.Group, world: R.World) {
         side: T.DoubleSide,
       }),
   );
+  // Dither individual crowns over the last stretch of visibility so a whole
+  // square of trees never vanishes together on a bend.
+  const cutoff = { value: c.treeDistance };
+  for (const material of leaves) {
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.cutoff = cutoff;
+      shader.fragmentShader =
+        "uniform float cutoff;\n" +
+        shader.fragmentShader.replace(
+          "#include <alphatest_fragment>",
+          `
+        #include <alphatest_fragment>
+        float fade=smoothstep(.65*cutoff,cutoff,length(vViewPosition));
+        float threshold=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
+        if(fade>threshold)discard;
+      `,
+        );
+    };
+  }
   const stem = new T.CylinderGeometry(0.009, 0.018, 0.53, 6).translate(
     0,
     0.26,
@@ -99,6 +118,15 @@ export function forest(root: T.Group, world: R.World) {
       } else grass.push(item(q, 1 + rand(), 0.25 + rand() * 0.55, 1, i));
     }
   }
+  // Preserve roadside placement and add a sparser outer forest with an
+  // irregular treeline. These trees share the instanced foliage materials.
+  for (let i = 0; i < 42000; i++) {
+    const x = rand() * 2400 - 1200,
+      z = rand() * 2400 - 1200;
+    if (Math.abs(x) < 690 && Math.abs(z) < 565) continue;
+    if (ground(x, z) > 184 + rand() * 50) continue;
+    plant(x, z);
+  }
   for (const [key, items] of batches) {
     const type = ((key % 10) + 10) % 10;
     const trees = instances(root, crown, leaves[type], items);
@@ -116,9 +144,11 @@ export function forest(root: T.Group, world: R.World) {
   );
   const weeds = instances(root, crown, meadow(), grass);
   return (p: T.Vector3, quality: number) => {
+    cutoff.value = c.treeDistance * quality;
     for (const { center, trees, trunks } of tiles) {
       const d = center.distanceToSquared(p);
-      trees.visible = d < (c.treeDistance * quality) ** 2;
+      trees.visible =
+        d < (cutoff.value + trees.boundingSphere!.radius + 20) ** 2;
       trunks.visible = d < c.detailDistance ** 2;
       trees.castShadow = trunks.castShadow = d < 105 ** 2;
     }

@@ -1,3 +1,4 @@
+import { config } from "../world/config";
 import * as T from "three";
 export function graphics() {
   const renderer = new T.WebGLRenderer({ antialias: true });
@@ -22,7 +23,7 @@ export function graphics() {
   sun.shadow.normalBias = 0.014;
   const ambient = new T.HemisphereLight(0xe2eeff, 0xffe0ac, 1.1);
   scene.add(sun, sun.target, ambient);
-  const camera = new T.PerspectiveCamera(57, 1, 0.1, 1200);
+  const camera = new T.PerspectiveCamera(57, 1, 0.1, config.viewDistance);
   let scale = 1;
   function resize() {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25) * scale);

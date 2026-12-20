@@ -27,7 +27,7 @@ Press a controller button with the tab focused to activate it.
 
 Follow the painted road over both bridges and back to the start. The first waterfall is on the left. Slow to around 35–40 km/h before tight bends marked with yellow chevrons. Reset returns the car to the first approach without restarting the weather cycle.
 
-This is a 3.23 km road circuit. Collision geometry covers the pavement, shoulders, nearby terrain, guardrails and nearby trunks. Distant terrain, wildlife, small rocks, foliage and water are scenery. Use R if you leave the route. Falling below the world triggers a reset.
+The 3.23 km road loop sits inside a 5 km × 5 km mountain landscape. Terrain colliders cover the central 2 km × 2 km, including the pavement, shoulders and off-road hills. Guardrails and nearby tree trunks also have colliders. The car resets five metres before the outer collision boundary. Distant terrain, wildlife, small rocks, foliage and water are scenery. Use R if you leave the route. Falling below the world triggers a reset.
 
 ## Environment tuning
 

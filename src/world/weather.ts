@@ -6,7 +6,7 @@ export const states = [
     name: "sun",
     sun: 2.45,
     light: 1.05,
-    haze: 0.0029,
+    haze: 0.00185,
     cloud: 0.21,
     rain: 0,
     color: 0xd4e9f5,
@@ -15,7 +15,7 @@ export const states = [
     name: "cloud",
     sun: 1.15,
     light: 1.18,
-    haze: 0.0043,
+    haze: 0.0031,
     cloud: 0.68,
     rain: 0,
     color: 0xbdced8,
@@ -65,7 +65,7 @@ export function weather(
     time: { value: 0 },
   };
   const sky = new T.Mesh(
-    new T.SphereGeometry(990, 40, 24),
+    new T.SphereGeometry(c.viewDistance - 40, 40, 24),
     new T.ShaderMaterial({
       side: T.BackSide,
       depthWrite: false,

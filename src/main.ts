@@ -1,3 +1,4 @@
+import { config as landscape } from "./world/config";
 import { menu } from "./ui/menu";
 import { Speedometer } from "./ui/speed";
 import R from "@dimforge/rapier3d-compat";
@@ -28,7 +29,12 @@ async function start() {
   loop(
     () => {
       const controls = input();
-      if (controls.restart || car.body.translation().y < -55) {
+      const pos = car.body.translation();
+      if (
+        controls.restart ||
+        pos.y < -55 ||
+        Math.max(Math.abs(pos.x), Math.abs(pos.z)) > landscape.driveRadius - 5
+      ) {
         // Rebuild to clear wheel impulses as well as rigid body velocity.
         world.removeVehicleController(car.vehicle);
         world.removeRigidBody(car.body);

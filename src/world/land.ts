@@ -75,12 +75,32 @@ export function ground(x: number, z: number, near = nearest(x, z)) {
     Math.sin(x * 0.041 + z * 0.023) +
     0.5 * Math.cos(z * 0.076 - x * 0.052) +
     0.19 * Math.sin(x * 0.19 + z * 0.16);
+  const radius = Math.hypot(x, z);
+  // Layer long ridgelines behind the wooded foothills. The low-frequency
+  // profile remains readable on the sparse outer grid.
+  const ridge =
+    1 - Math.abs(Math.sin(0.007 * x + 0.004 * z + Math.sin(0.009 * z)));
+  const mountains =
+    110 +
+    ridge * 165 +
+    68 * Math.cos(0.009 * z - 0.006 * x) +
+    40 * Math.sin(0.017 * x + 0.012 * z) +
+    rough * 16;
   const hills =
     33 +
     22 * Math.sin(x * 0.018) * Math.cos(z * 0.016) +
     rough * 13 +
-    smooth(Math.hypot(x, z), 470, 800) * (125 + rough * 28);
-  const slope = T.MathUtils.lerp(y + rough * 5 + 4, hills, smooth(d, 15, 85));
+    smooth(radius, 470, 800) * (65 + rough * 8);
+  const elevation = T.MathUtils.lerp(
+    hills,
+    mountains,
+    smooth(radius, 640, 1110),
+  );
+  const slope = T.MathUtils.lerp(
+    y + rough * 5 + 4,
+    elevation,
+    smooth(d, 15, 85),
+  );
   // Leave the channel open under both bridges.
   const river = level(z) - 3 + smooth(bank, 7, 40) * (32 + rough * 5);
   // Clear the two sight lines from the approaches to the falls.
