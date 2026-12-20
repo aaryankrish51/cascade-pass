@@ -4,7 +4,8 @@ These local assets come from [Poly Haven](https://polyhaven.com/license) under [
 
 | Asset | Creator | Use |
 | --- | --- | --- |
-| [Asphalt 02](https://polyhaven.com/a/asphalt_02) | Rob Tuytel | 1K road texture |
+| [Asphalt 02](https://polyhaven.com/a/asphalt_02) | Rob Tuytel | 1K asphalt colour, OpenGL normal and roughness maps |
+| [Gravel Floor](https://polyhaven.com/a/gravel_floor) | Matterfield and Jenelle van Heerden | 1K gravel shoulder texture |
 | [Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock) | Rob Tuytel | 1K terrain texture |
 | [Rock Face 03](https://polyhaven.com/a/rock_face_03) | Dario Barresi and Rico Cilliers | 1K cliff texture |
 | [Forest Slope](https://polyhaven.com/a/forest_slope) | Andreas Mischok | 1K HDR lighting and reflections |

@@ -31,6 +31,8 @@ This is a 3.23 km road circuit. Collision geometry covers the pavement, shoulder
 
 ## Environment tuning
 
+Road paint and wheel tracks use metre-based coordinates in `src/world/pavement.ts`. The double yellow lines, edge paint and reflectors are visual. Gravel shoulders have sloping collision surfaces outside the original pavement. The corrugated rails use simple collision boxes to keep impacts smooth.
+
 Edit `src/world/config.ts` and reload the browser.
 
 - Change `trees` for the number of planting attempts, `seed` for their layout, and `treeDistance` and `detailDistance` for visibility in meters. The renderer reduces resolution and foliage range after sustained low frame rates. The 45 FPS threshold is a target.
