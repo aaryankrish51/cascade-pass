@@ -2,7 +2,7 @@ import { Speedometer } from "./ui/speed";
 import R from "@dimforge/rapier3d-compat";
 import { graphics } from "./core/renderer";
 import { input } from "./core/input";
-import { loop, step } from "./core/loop";
+import { loop, step, drivingRate } from "./core/loop";
 import { Controller } from "./vehicle/controller";
 import { carModel } from "./vehicle/car";
 import { chase } from "./camera/chase";
@@ -44,9 +44,9 @@ async function start() {
     (alpha, dt) => {
       model.draw(alpha);
       park.update(dt, model.root.position);
-      follow(model.root, car.speed, dt, snap);
+      follow(model.root, car.speed * drivingRate, dt, snap);
       snap = false;
-      hud(meter.sample(alpha, dt), dt);
+      hud(meter.sample(alpha, dt * drivingRate), dt);
       render(model.root.position);
     },
   );

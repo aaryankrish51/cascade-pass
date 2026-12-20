@@ -8,7 +8,7 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
 });
 const { Controller } = await server.ssrLoadModule("/src/vehicle/controller.ts");
-const { loop } = await server.ssrLoadModule("/src/core/loop.ts");
+const { loop, drivingRate } = await server.ssrLoadModule("/src/core/loop.ts");
 const { Speedometer } = await server.ssrLoadModule("/src/ui/speed.ts");
 await server.close();
 // Simulate slow visible frames without needing a GPU.
@@ -24,11 +24,11 @@ loop(
 );
 const now = performance.now();
 for (let i = 1; i <= 4; i++) frame(now + i * 500);
-assert(Math.abs(ticks - 120) <= 1);
+assert(Math.abs(ticks - 240) <= 1);
 function flat() {
   const world = new R.World({ x: 0, y: -9.81, z: 0 });
   world.createCollider(
-    R.ColliderDesc.cuboid(2000, 1, 2000).setTranslation(0, -1, 0),
+    R.ColliderDesc.cuboid(8000, 1, 8000).setTranslation(0, -1, 0),
   );
   world.step();
   return new Controller(world, {
@@ -36,42 +36,51 @@ function flat() {
     rotation: new Quaternion(),
   });
 }
-// Balance drag with throttle to hold 60 km/h on a level straight.
+// Balance drag with throttle to hold 90 km/h on a level straight.
 const cruise = flat();
-const target = 60 / 3.6;
+const target = 90 / 3.6;
 cruise.body.setLinvel({ x: 0, y: 0, z: -target }, true);
 let distance = 0;
 const meter = new Speedometer();
-for (let i = 0; i < 360; i++) {
+for (let i = 0; i < 120; i++) {
   const before = cruise.body.translation();
-  const drive = 0.0615 + (target + cruise.body.linvel().z) * 0.3;
+  const drive = 0.1714 + (target + cruise.body.linvel().z) * 0.3;
   cruise.step({ drive, steer: 0, hand: false });
   const after = cruise.body.translation();
   distance += before.z - after.z;
   meter.advance(before.x, before.z, after.x, after.z);
-  if (i % 2 === 1) assert.equal(Math.round(meter.sample(1, 2 / 60) * 3.6), 60);
-  assert.equal(Math.round(cruise.speed * 3.6), 60);
+  if (i % 2 === 1)
+    assert.equal(Math.round(meter.sample(1, drivingRate / 60) * 3.6), 90);
+  assert.equal(Math.round(cruise.speed * 3.6), 90);
 }
-console.log({ metresInSixSeconds: distance });
-assert(Math.abs(distance - 100) < 0.2);
+console.log({ metresInOneRealSecond: distance });
+assert(Math.abs(distance - 50) < 0.2);
 cruise.world.free();
-// At 120 Hz two rendered frames share one physics segment.
+// At 240 Hz two rendered frames share one physics segment.
 const fast = new Speedometer();
 fast.advance(0, 0, 0, -target / 60);
 for (const alpha of [0.5, 1])
-  assert.equal(Math.round(fast.sample(alpha, 1 / 120) * 3.6), 60);
+  assert.equal(Math.round(fast.sample(alpha, 1 / 120) * 3.6), 90);
 // Two seconds elapsed but only one second of movement survived the stall cap.
 const stalled = new Speedometer();
 stalled.advance(0, 0, 0, target);
-assert.equal(Math.round(stalled.sample(1, 2) * 3.6), 30);
+assert.equal(Math.round(stalled.sample(1, 2) * 3.6), 45);
 const car = flat();
-let sprint = 0;
-for (let i = 1; i <= 1800; i++) {
+const dash = new Speedometer();
+let sprint = 0,
+  display = 0;
+for (let i = 1; i <= 5400; i++) {
+  const start = car.body.translation();
   car.step({ drive: 1, steer: 0, hand: false });
-  if (!sprint && car.speed * 3.6 >= 100) sprint = i / 60;
+  const end = car.body.translation();
+  dash.advance(start.x, start.z, end.x, end.z);
+  if (i % 2 === 0) {
+    display = dash.sample(0, drivingRate / 60) * 3.6;
+    if (!sprint && display >= 100) sprint = i / (60 * drivingRate);
+  }
 }
 console.log({ sprint, top: car.speed * 3.6 });
-assert(sprint > 0 && sprint < 3.5);
+assert(Math.abs(sprint - 8) < 0.1);
 assert(car.speed * 3.6 > 180);
 car.world.free();
 for (const speed of [40, 80, 120, 185]) {

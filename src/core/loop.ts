@@ -1,4 +1,6 @@
 export const step = 1 / 60;
+// Run two seconds of vehicle motion per real second. Weather and FPS stay on wall time.
+export const drivingRate = 2;
 export function loop(
   tick: () => void,
   draw: (alpha: number, dt: number) => void,
@@ -14,10 +16,10 @@ export function loop(
       requestAnimationFrame(frame);
       return;
     }
-    // Keep real-time pace on slow frames while bounding work after a long stall.
+    // Keep the selected driving pace on slow frames while bounding work after a long stall.
     const dt = Math.max(0, (now - last) / 1000);
     last = now;
-    remaining += Math.min(dt, 1);
+    remaining += Math.min(dt, 1) * drivingRate;
     while (remaining >= step) {
       tick();
       remaining -= step;

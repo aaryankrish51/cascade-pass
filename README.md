@@ -36,6 +36,10 @@ Edit `src/world/config.ts` and reload the browser.
 
 All game assets load locally. See [asset credits](CREDITS.md).
 
+## Driving pace
+
+The speedometer uses game time. At the default `drivingRate` of 2 in `src/core/loop.ts`, 90 km/h covers 50 metres of road per real second, matching the original 180 km/h pace. Full throttle on a flat straight reaches a displayed 100 km/h in about eight real seconds. Hills and frame stalls can change this time. Weather and FPS use real time.
+
 ## Vehicle tuning
 
 Edit `config` in `src/vehicle/controller.ts` and change one value at a time.
