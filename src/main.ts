@@ -1,0 +1,48 @@
+import R from "@dimforge/rapier3d-compat";
+import { graphics } from "./core/renderer";
+import { input } from "./core/input";
+import { loop, step } from "./core/loop";
+import { Controller } from "./vehicle/controller";
+import { carModel } from "./vehicle/car";
+import { chase } from "./camera/chase";
+import { mountain } from "./world/world";
+import { hud } from "./ui/hud";
+
+async function start() {
+  await R.init();
+  const world = new R.World({ x: 0, y: -9.81, z: 0 });
+  world.timestep = step;
+  const view = graphics(),
+    { scene, camera, render } = view;
+  const park = mountain(view, world);
+  const model = carModel();
+  scene.add(model.root);
+  const follow = chase(camera);
+  let car = new Controller(world, park.spawnPose),
+    snap = true;
+  model.capture(car, true);
+  loop(
+    () => {
+      const controls = input();
+      if (controls.restart || car.body.translation().y < -55) {
+        // Rebuild to clear wheel impulses as well as rigid body velocity.
+        world.removeVehicleController(car.vehicle);
+        world.removeRigidBody(car.body);
+        car = new Controller(world, park.spawnPose);
+        model.capture(car, true);
+        snap = true;
+      }
+      car.step(controls);
+      model.capture(car);
+    },
+    (alpha, dt) => {
+      model.draw(alpha);
+      park.update(dt, model.root.position);
+      follow(model.root, car.speed, dt, snap);
+      snap = false;
+      hud(car.speed, dt);
+      render(model.root.position);
+    },
+  );
+}
+start();
