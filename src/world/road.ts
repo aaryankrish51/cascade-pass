@@ -25,7 +25,7 @@ export function road(scene: T.Group, physics: R.World) {
       const t = (i * length) / c.roadSamples / 6;
       uv.push(0, t, (b - a) / 6, t);
       const k = i * 2;
-      if (i < c.roadSamples && (!dash || i % 6 < 3))
+      if (i < c.roadSamples && (!dash || i % 4 < 2))
         idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
     });
     const mesh = new T.Mesh(geometry(v, idx, uv), mat);
@@ -56,9 +56,10 @@ export function road(scene: T.Group, physics: R.World) {
     decks: T.Object3D[] = [],
     piers: T.Object3D[] = [],
     signs: T.Object3D[] = [];
-  const up = new T.Vector3(0, 1, 0);
+  // Keep the paved shoulders and physics mesh, but mark standard-size lanes.
+  const lane = Math.min(3.65, half - 0.46);
   for (const s of [-1, 1]) {
-    ribbon(s * (half - 0.46) - 0.09, s * (half - 0.46) + 0.09, 0.017, white);
+    ribbon(s * lane - 0.09, s * lane + 0.09, 0.017, white);
     for (let i = 0; i < c.roadSamples; i++) {
       const a = path[i],
         b = path[i + 1],
@@ -70,7 +71,7 @@ export function road(scene: T.Group, physics: R.World) {
         decks.push(item(a.at(0, -0.58), half * 2 + 0.6, 1.1, 2.6, yaw));
         if (i % 10 === 0) piers.push(item(a.at(0, -9), 8, 16, 1.65, yaw));
       }
-      if (i % 4 === 0 && (guard || i % 12 === 0)) {
+      if (i % 4 === 0 && (guard || i % 8 === 0)) {
         posts.push(item(a.at(s * (half - 0.08), 0.4), 0.13, 0.94, 0.16, yaw));
         red.push(item(a.at(s * (half - 0.08), 0.76), 0.15, 0.12, 0.18, yaw));
       }

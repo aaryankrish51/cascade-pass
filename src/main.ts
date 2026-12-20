@@ -1,3 +1,4 @@
+import { Speedometer } from "./ui/speed";
 import R from "@dimforge/rapier3d-compat";
 import { graphics } from "./core/renderer";
 import { input } from "./core/input";
@@ -18,6 +19,7 @@ async function start() {
   const model = carModel();
   scene.add(model.root);
   const follow = chase(camera);
+  let meter = new Speedometer();
   let car = new Controller(world, park.spawnPose),
     snap = true;
   model.capture(car, true);
@@ -28,11 +30,15 @@ async function start() {
         // Rebuild to clear wheel impulses as well as rigid body velocity.
         world.removeVehicleController(car.vehicle);
         world.removeRigidBody(car.body);
+        meter = new Speedometer();
         car = new Controller(world, park.spawnPose);
         model.capture(car, true);
         snap = true;
       }
+      const before = car.body.translation();
       car.step(controls);
+      const after = car.body.translation();
+      meter.advance(before.x, before.z, after.x, after.z);
       model.capture(car);
     },
     (alpha, dt) => {
@@ -40,7 +46,7 @@ async function start() {
       park.update(dt, model.root.position);
       follow(model.root, car.speed, dt, snap);
       snap = false;
-      hud(car.speed, dt);
+      hud(meter.sample(alpha, dt), dt);
       render(model.root.position);
     },
   );

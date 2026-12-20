@@ -10,8 +10,8 @@ export function chase(camera: T.PerspectiveCamera) {
     back.lerp(dir, snap ? 1 : 1 - Math.exp(-9 * dt)).normalize();
     // Lower the viewpoint at speed to make nearby road markings pass faster.
     const pace = T.MathUtils.smoothstep(speed, 0, 38);
-    camera.position.copy(car.position).addScaledVector(back, 7.1 - pace * 0.65);
-    camera.position.y += 2.95 - pace * 0.62;
+    camera.position.copy(car.position).addScaledVector(back, 6.15 - pace * 0.45);
+    camera.position.y += 2.18 - pace * 0.38;
     // Pull in before a steep bank crosses the line of sight.
     for (let i = 1; i <= 8; i++) {
       const t = i / 8;
@@ -31,11 +31,11 @@ export function chase(camera: T.PerspectiveCamera) {
       }
     }
     target.copy(car.position).addScaledVector(back, -4);
-    target.y += 0.45;
+    target.y += 0.32;
     camera.lookAt(target);
     camera.fov = T.MathUtils.damp(
       camera.fov,
-      58 + 17 * pace,
+      60 + 13 * pace,
       4,
       snap ? 10 : dt,
     );
